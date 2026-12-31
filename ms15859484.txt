@@ -1,0 +1,5 @@
+﻿{
+  "Description": "웹 사이트 루트의 위치 Microsoft 365에 대한 도메인 소유권 확인 파일",
+  "Domain": "f11336.com",
+  "Id": "c5304f64-0418-4970-aea2-b660fadfb4e3"
+}
