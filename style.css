@@ -136,3 +136,18 @@ footer img{display:block}
 @keyframes run-point{from{transform:translate(-5px,5px)}to{transform:translate(5px,-5px)}}
 @media(max-width:1000px){.run{top:auto;bottom:16px;right:16px;width:min(390px,100% - 32px)}}
 @media(prefers-reduced-motion:reduce){.pulse{display:none}.run-arrow{animation:none}}
+
+/* PC에서는 받기, 채팅, 주의 문구까지 한 화면에 들어오도록 간격과 그림을 줄입니다. */
+@media(min-width:801px){
+  .top{padding:16px 0}
+  .hero{padding:20px 0 24px}
+  h1{font-size:clamp(29px,3.4vw,40px)}
+  .lead{margin-top:12px}
+  .os{margin-top:20px}
+  .contact{margin-top:6px}
+  .chat{margin-bottom:24px}
+  .art{display:block;max-height:220px}
+  .safe{margin-top:0;padding-top:16px;font-size:16px}
+  .help{padding:40px 0}
+}
+@media(max-width:800px){.safe{margin-top:0;margin-bottom:0}}
