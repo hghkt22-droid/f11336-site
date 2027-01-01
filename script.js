@@ -13,6 +13,7 @@
   var panels = document.querySelectorAll('[data-for]');
   var status = document.querySelector('.status');
   var timer;
+  var runGuide = document.querySelector('.run');
 
   function show(os) {
     tabs.forEach(function (tab) {
@@ -26,6 +27,7 @@
   function announce() {
     clearTimeout(timer);
     status.textContent = '다운로드를 요청했습니다. 시작되지 않으면 버튼을 다시 눌러 주세요.';
+    runGuide.hidden = false;
   }
 
   document.documentElement.classList.add('js');
@@ -43,12 +45,17 @@
     tab.addEventListener('click', function () {
       clearTimeout(timer);
       status.textContent = '';
+      runGuide.hidden = true;
       show(tab.dataset.os);
     });
   });
 
   document.querySelectorAll('[data-download]').forEach(function (link) {
     link.addEventListener('click', announce);
+  });
+
+  document.querySelector('.run-close').addEventListener('click', function () {
+    runGuide.hidden = true;
   });
 
   // 브라우저는 웹페이지에서 PC 폴더를 직접 여는 것을 막으므로 주소를 복사해 줍니다.
