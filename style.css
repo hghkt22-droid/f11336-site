@@ -30,7 +30,7 @@ h1 em{font-style:normal;color:var(--red)}
 .contact span{width:72px;color:var(--sub);font-size:16px}
 .contact a{font-weight:700;overflow-wrap:anywhere}
 .contact .tel{font-size:26px;line-height:1.4;text-decoration:none}
-.chat{margin:0 0 40px;padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--ink)}
+.chat{margin:0 0 16px;padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--ink)}
 .chat h2{font-size:20px}
 .chat p{margin:4px 0 14px;color:var(--sub);font-size:16px}
 .chat ol{margin:18px 0 0;padding-left:1.3em;font-size:16px}
@@ -39,15 +39,14 @@ h1 em{font-style:normal;color:var(--red)}
 .chat-btn{background:var(--ink)}
 .chat-btn:hover{background:#3e474f}
 .defs{position:absolute}
-.art{width:100%;height:auto}
-.frame{fill:var(--ink)}.screen{fill:#e4eaed}.stand{fill:#9aa4ac}
+.often{padding:20px 24px;border-left:4px solid var(--red);background:var(--pale)}
+.often h2{font-size:20px}
+.often p{margin-top:4px;color:var(--sub);font-size:16px}
 .win{fill:#fff;stroke:#9aa4ac;stroke-width:1.5}
 .field{fill:var(--pale);stroke:#9aa4ac}
 .dots{fill:var(--ink)}
 .t{font-size:15px;font-weight:700;fill:var(--ink)}
-.agent{fill:#3e474f}.headset{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round}
-.cable{fill:none;stroke:#9aa4ac;stroke-width:3}
-.pulse,.yes{fill:var(--red)}
+.yes{fill:var(--red)}
 .line{fill:none;stroke:#9aa4ac;stroke-width:2;stroke-linecap:round}
 .mark{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 
@@ -138,7 +137,7 @@ footer img{display:block}
 .run-close:focus-visible{outline-color:#fff;outline-offset:-4px}
 @keyframes run-point{from{transform:translate(-5px,5px)}to{transform:translate(5px,-5px)}}
 @media(max-width:1000px){.run{top:auto;bottom:16px;right:16px;width:min(390px,100% - 32px)}}
-@media(prefers-reduced-motion:reduce){.pulse{display:none}.run-arrow{animation:none}}
+@media(prefers-reduced-motion:reduce){.run-arrow{animation:none}}
 
 /* PC에서는 받기, 채팅, 주의 문구까지 한 화면에 들어오도록 간격과 그림을 줄입니다. */
 @media(min-width:801px){
@@ -148,8 +147,6 @@ footer img{display:block}
   .lead{margin-top:12px}
   .os{margin-top:20px}
   .contact{margin-top:6px}
-  .chat{margin-bottom:24px}
-  .art{display:block;max-height:220px}
   .safe{margin-top:0;padding-top:16px;font-size:16px}
   .help{padding:40px 0}
 }
