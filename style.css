@@ -25,11 +25,16 @@ h1 em{font-style:normal;color:var(--red)}
 .status{margin-top:14px}
 .status:empty{display:none}
 
-.contact{margin:10px 0 44px;padding:20px 24px;border-left:4px solid var(--red);background:var(--pale);font-style:normal}
+.contact{margin:10px 0 16px;padding:20px 24px;border-left:4px solid var(--red);background:var(--pale);font-style:normal}
 .contact p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
 .contact span{width:72px;color:var(--sub);font-size:16px}
 .contact a{font-weight:700;overflow-wrap:anywhere}
 .contact .tel{font-size:26px;line-height:1.4;text-decoration:none}
+.chat{margin:0 0 40px;padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--ink)}
+.chat h2{font-size:20px}
+.chat p{margin:4px 0 14px;color:var(--sub);font-size:16px}
+.chat-btn{background:var(--ink)}
+.chat-btn:hover{background:#3e474f}
 .defs{position:absolute}
 .art{width:100%;height:auto}
 .frame{fill:var(--ink)}.screen{fill:#e4eaed}.stand{fill:#9aa4ac}
