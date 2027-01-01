@@ -81,6 +81,28 @@
     }
   });
 
+  // ISL이 다른 사이트 안에 채팅창을 넣는 것을 막으므로, PC에서는 화면 오른쪽 아래에 작은 창으로 엽니다.
+  // 휴대폰이거나 팝업이 차단되면 링크 기본 동작대로 새 탭에서 열립니다.
+  var chatWindow = null;
+  document.querySelector('.chat-btn').addEventListener('click', function (event) {
+    if (detected === 'mobile' || event.ctrlKey || event.shiftKey || event.metaKey) { return; }
+    // 이미 열려 있으면 대화가 끊기지 않도록 다시 불러오지 않고 앞으로 가져옵니다.
+    if (chatWindow && !chatWindow.closed) {
+      event.preventDefault();
+      chatWindow.focus();
+      return;
+    }
+    var width = Math.min(420, screen.availWidth);
+    var height = Math.min(640, screen.availHeight - 80);
+    var left = (screen.availLeft || 0) + screen.availWidth - width - 24;
+    var top = (screen.availTop || 0) + screen.availHeight - height - 72;
+    chatWindow = window.open(this.href, '_blank', 'popup=yes,width=' + width + ',height=' + height + ',left=' + left + ',top=' + top);
+    if (chatWindow) {
+      event.preventDefault();
+      chatWindow.opener = null;
+    }
+  });
+
   // 기존 페이지처럼 Windows와 Mac에서는 1초 뒤 다운로드를 자동으로 시작합니다.
   if (isWin || isMac) {
     status.textContent = '잠시 후 다운로드가 자동으로 시작됩니다.';

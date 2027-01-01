@@ -33,6 +33,9 @@ h1 em{font-style:normal;color:var(--red)}
 .chat{margin:0 0 40px;padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--ink)}
 .chat h2{font-size:20px}
 .chat p{margin:4px 0 14px;color:var(--sub);font-size:16px}
+.chat ol{margin:18px 0 0;padding-left:1.3em;font-size:16px}
+.chat li+li{margin-top:6px}
+.chat li::marker{font-weight:700;color:var(--red)}
 .chat-btn{background:var(--ink)}
 .chat-btn:hover{background:#3e474f}
 .defs{position:absolute}
