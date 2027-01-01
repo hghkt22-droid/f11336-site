@@ -30,6 +30,7 @@ h1 em{font-style:normal;color:var(--red)}
 .contact span{width:72px;color:var(--sub);font-size:16px}
 .contact a{font-weight:700;overflow-wrap:anywhere}
 .contact .tel{font-size:26px;line-height:1.4;text-decoration:none}
+.defs{position:absolute}
 .art{width:100%;height:auto}
 .frame{fill:var(--ink)}.screen{fill:#e4eaed}.stand{fill:#9aa4ac}
 .win{fill:#fff;stroke:#9aa4ac;stroke-width:1.5}
