@@ -126,7 +126,7 @@ footer img{display:block}
 }
 
 /* 브라우저의 다운로드 창이 오른쪽 위를 덮으므로 그 왼쪽에 띄웁니다. */
-.run{position:fixed;z-index:10;top:14px;right:400px;display:flex;align-items:center;gap:16px;width:390px;padding:16px 44px 16px 18px;border-radius:10px;background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.run{position:fixed;z-index:10;top:14px;right:500px;display:flex;align-items:center;gap:16px;width:390px;padding:16px 44px 16px 18px;border-radius:10px;background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .run strong{font-size:20px;line-height:1.4}
 .run p{margin-top:2px;font-size:16px;line-height:1.55}
 .run-arrow{flex:none;width:56px;height:56px;animation:run-point 1s ease-in-out infinite alternate}
@@ -136,7 +136,7 @@ footer img{display:block}
 .run-close{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;color:#fff;font:26px/1 sans-serif;cursor:pointer}
 .run-close:focus-visible{outline-color:#fff;outline-offset:-4px}
 @keyframes run-point{from{transform:translate(-5px,5px)}to{transform:translate(5px,-5px)}}
-@media(max-width:1000px){.run{top:auto;bottom:16px;right:16px;width:min(390px,100% - 32px)}}
+@media(max-width:1180px){.run{top:auto;bottom:16px;right:auto;left:16px;width:min(390px,100% - 32px)}}
 @media(prefers-reduced-motion:reduce){.run-arrow{animation:none}}
 
 /* PC에서는 받기, 채팅, 주의 문구까지 한 화면에 들어오도록 간격과 그림을 줄입니다. */
