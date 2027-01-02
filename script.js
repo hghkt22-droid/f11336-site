@@ -88,9 +88,29 @@
     }
   });
 
-  // ISL이 다른 사이트 안에 채팅창을 넣는 것을 막으므로, PC에서는 화면 오른쪽 아래에 작은 창으로 엽니다.
+  // ISL이 다른 사이트 안에 채팅창을 넣는 것을 막으므로, PC에서는 브라우저 창의 오른쪽 아래에 맞춰 작은 창으로 엽니다.
   // 휴대폰이거나 팝업이 차단되면 링크 기본 동작대로 새 탭에서 열립니다.
   var chatWindow = null;
+
+  // 가로로 긴 모니터에서도 멀리 떨어지지 않도록 모니터가 아닌 브라우저 창을 기준으로 위치를 정합니다.
+  function chatFeatures() {
+    var gap = 16;
+    // 작은 창에 붙는 테두리(가로)와 제목·주소 표시줄(세로)의 대략적인 크기입니다.
+    var frameX = 16;
+    var frameY = 72;
+    var width = Math.min(420, screen.availWidth - frameX);
+    var height = Math.min(640, screen.availHeight - frameY);
+    var left = window.screenX + window.outerWidth - width - frameX - gap;
+    var top = window.screenY + window.outerHeight - height - frameY - gap;
+    // 브라우저 창이 작거나 화면 밖으로 나가 있어도 채팅창 전체가 그 모니터 안에 보이게 합니다.
+    // 왼쪽에 둔 보조 모니터는 좌표가 음수이므로 availLeft와 availTop을 기준으로 합니다.
+    if (typeof screen.availLeft === 'number' && typeof screen.availTop === 'number') {
+      left = Math.max(screen.availLeft, Math.min(left, screen.availLeft + screen.availWidth - width - frameX));
+      top = Math.max(screen.availTop, Math.min(top, screen.availTop + screen.availHeight - height - frameY));
+    }
+    return 'popup=yes,width=' + width + ',height=' + height + ',left=' + Math.round(left) + ',top=' + Math.round(top);
+  }
+
   document.querySelector('.chat-btn').addEventListener('click', function (event) {
     if (detected === 'mobile' || event.ctrlKey || event.shiftKey || event.metaKey) { return; }
     // 이미 열려 있으면 대화가 끊기지 않도록 다시 불러오지 않고 앞으로 가져옵니다.
@@ -99,11 +119,7 @@
       chatWindow.focus();
       return;
     }
-    var width = Math.min(420, screen.availWidth);
-    var height = Math.min(640, screen.availHeight - 80);
-    var left = (screen.availLeft || 0) + screen.availWidth - width - 24;
-    var top = (screen.availTop || 0) + screen.availHeight - height - 72;
-    chatWindow = window.open(this.href, '_blank', 'popup=yes,width=' + width + ',height=' + height + ',left=' + left + ',top=' + top);
+    chatWindow = window.open(this.href, '_blank', chatFeatures());
     if (chatWindow) {
       event.preventDefault();
       chatWindow.opener = null;
